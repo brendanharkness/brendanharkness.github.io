@@ -21,6 +21,27 @@ body{margin:0;background:#F7F5F0}
 a{color:#15161A}a:hover{color:#8C2F1B}
 </style>
 <style>html{scroll-behavior:smooth}img{max-width:100%}
+.mob-only{display:none}
+.mcmp{display:none;flex-direction:column;gap:12px}
+.mcmp-toggle{display:flex;padding:4px;gap:4px;background:#EFEBE3;border-radius:999px}
+.mcmp-toggle button{flex:1;padding:11px 8px;border:0;border-radius:999px;background:transparent;font:inherit;font-size:14px;font-weight:600;color:#4A4C55;cursor:pointer;transition:background .2s,color .2s}
+.mcmp-toggle button[aria-pressed="true"][data-view="after"]{background:#8C2F1B;color:#fff;box-shadow:0 2px 8px rgba(140,47,27,.3)}
+.mcmp-toggle button[aria-pressed="true"][data-view="before"]{background:#15161A;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.mcmp-frame{position:relative;display:block;width:100%;padding:0;border:1px solid #D8D4CB;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(21,22,26,.12);cursor:zoom-in}
+.mcmp-frame img{display:block;width:100%;height:auto;transition:opacity .18s}
+.mcmp-zoom{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(21,22,26,.82);color:#fff;font-size:13px;font-weight:600}
+.lb{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:rgba(21,22,26,.96);color:#fff}
+.lb[hidden]{display:none}
+.lb-bar{display:flex;align-items:center;gap:8px;padding:12px 12px 12px 18px;font-size:15px;font-weight:600}
+.lb-bar span{flex:1}
+.lb-bar button{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:inherit;font-size:14px;font-weight:600;border-radius:999px;padding:9px 14px;cursor:pointer}
+#lbClose{width:42px;height:42px;padding:0;font-size:18px}
+.lb-scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;align-items:center;touch-action:pan-x pan-y pinch-zoom}
+.lb-scroll img{display:block;width:100%;height:auto;margin:auto}
+.lb.zoomed .lb-scroll{align-items:flex-start}
+.lb.zoomed .lb-scroll img{width:1440px;max-width:none}
+.lb-hint{margin:0;padding:10px 16px 18px;text-align:center;font-size:13px;color:#C9C6BF}
+@media (max-width:640px){.desk-only{display:none!important}.mob-only{display:inline}.mcmp.mob-only{display:flex}}
 @media (max-width:640px){h1{font-size:40px!important;line-height:1.1!important}h2{font-size:32px!important}#tools{padding:0!important}section:not(#tools),header,footer>div,.inner{padding-left:20px!important;padding-right:20px!important}blockquote{font-size:24px!important}.long{display:none}section#contact{padding:0!important}section#contact>div{padding:56px 20px!important}section:not(#tools):not(#contact):not(#top):not(#work),.inner{padding-top:56px!important;padding-bottom:56px!important}section#top{padding-top:40px!important}section#work{padding-bottom:56px!important}section#top{padding-bottom:8px!important}section#work{padding-top:32px!important}img[alt^="Portrait"]{max-width:200px!important;flex-basis:auto!important;margin:0 auto!important}article h3{min-height:0!important}}
 </style>
 </head>
@@ -91,9 +112,9 @@ a{color:#15161A}a:hover{color:#8C2F1B}
 <div style="display: flex; flex-direction: column; gap: 10px">
 <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #8C2F1B">Featured example</p>
 <h3 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 30px; font-weight: 500; line-height: 1.2">Medicare Part D Rubric Explorer</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A4C55; max-width: 720px">The research behind Investopedia’s Part D roundup lived in a 22-tab spreadsheet with thousands of data points. I turned it into a site where anyone could explore the data in a searchable, interactive format. Drag the slider on the image to compare.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A4C55; max-width: 720px">The research behind Investopedia’s Part D roundup lived in a 22-tab spreadsheet with thousands of data points. I turned it into a site where anyone could explore the data in a searchable, interactive format. <span class="desk-only">Drag the slider on the image to compare.</span><span class="mob-only">Switch between Before and After, and tap the image to zoom in.</span></p>
 </div>
-<div style="position: relative; border-radius: 16px; overflow: hidden; border: 1px solid #D8D4CB; box-shadow: 0 12px 40px rgba(21,22,26,0.14); user-select: none; touch-action: pan-y">
+<div class="desk-only" style="position: relative; border-radius: 16px; overflow: hidden; border: 1px solid #D8D4CB; box-shadow: 0 12px 40px rgba(21,22,26,0.14); user-select: none; touch-action: pan-y">
 <img src="img/explorer.jpg" alt="After: the Medicare Part D Rubric Explorer, showing a sample company's ratings, premiums, and quoted costs" style="display: block; width: 100%; height: auto">
 <img src="img/rubric.jpg" alt="Before: the Part D rubric spreadsheet, with raw scores, a normalizing formula, and many tabs" id="rubric" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block; clip-path: inset(0 50% 0 0)">
 <span id="lblBefore" style="transition: opacity 0.2s; position: absolute; top: 18px; padding: 10px 18px; border-radius: 10px; font-size: 17px; font-weight: 700; line-height: 1.2; pointer-events: none; box-shadow: 0 4px 16px rgba(0,0,0,0.25); left: 18px; background: #15161A; color: #FFFFFF">Before<span class="long">: the rubric spreadsheet</span></span>
@@ -101,6 +122,25 @@ a{color:#15161A}a:hover{color:#8C2F1B}
 <div id="divider" style="position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; margin-left: -2px; background: #FFFFFF; box-shadow: 0 0 8px rgba(0,0,0,0.35); pointer-events: none"><span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 999px; background: #FFFFFF; color: #15161A; border: 3px solid #8C2F1B; box-shadow: 0 4px 18px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 700">⟷</span></div>
 <span id="dragHint" style="transition: opacity 0.4s; position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); padding: 10px 20px; border-radius: 999px; background: rgba(21,22,26,0.85); color: #FFFFFF; font-size: 16px; font-weight: 600; pointer-events: none; white-space: nowrap; box-shadow: 0 4px 16px rgba(0,0,0,0.25)">← Drag to compare →</span>
 <input type="range" min="0" max="100" value="50" id="compare" aria-label="Drag to compare the rubric spreadsheet with the explorer" style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize">
+</div>
+<div class="mob-only mcmp">
+<div class="mcmp-toggle" role="group" aria-label="Choose which screenshot to show">
+<button type="button" data-view="before" aria-pressed="false">Before: Spreadsheet</button>
+<button type="button" data-view="after" aria-pressed="true">After: Explorer</button>
+</div>
+<button type="button" class="mcmp-frame" aria-label="Open the screenshot full screen">
+<img id="mcmpImg" src="img/explorer.jpg" alt="After: the Medicare Part D Rubric Explorer, showing a sample company's ratings, premiums, and quoted costs">
+<span class="mcmp-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>Tap to zoom</span>
+</button>
+</div>
+<div id="lightbox" class="lb" role="dialog" aria-modal="true" aria-label="Screenshot, full screen" hidden>
+<div class="lb-bar">
+<span id="lbTitle">After: Explorer</span>
+<button type="button" id="lbZoom">Zoom in</button>
+<button type="button" id="lbClose" aria-label="Close">✕</button>
+</div>
+<div class="lb-scroll" id="lbScroll"><img id="lbImg" src="img/explorer.jpg" alt=""></div>
+<p class="lb-hint">Pinch or double-tap to zoom. Drag to pan.</p>
 </div>
 <div style="margin-top: -12px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
 <a href="https://medicare-part-d-rubric-demo-bh.brendanharkness.chatgpt.site" target="_blank" rel="noopener" style="padding: 14px 24px; font-size: 16px; font-weight: 600; text-decoration: none; background: #8C2F1B; color: #FFFFFF; border-radius: 999px">Try the live demo ↗</a>
@@ -213,7 +253,7 @@ a{color:#15161A}a:hover{color:#8C2F1B}
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A4C55">Editor or content management roles in personal finance and other topics. Remote or Syracuse, NY.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px; padding: 22px 24px; border: 1px solid #E2DED6; border-radius: 14px; background: #FFFFFF">
-<h3 style="margin: 0; font-size: 17px; font-weight: 600">Freelance content roles</h3>
+<h3 style="margin: 0; font-size: 17px; font-weight: 600">Freelance services</h3>
 <ul style="margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.6; color: #4A4C55">
 <li>Product reviews and ratings methodology</li>
 <li>Content audits and refreshes</li>
@@ -244,6 +284,26 @@ window.addEventListener('resize',u);
 var hint=document.getElementById('dragHint');r.addEventListener('input',function(){hint.style.opacity=0;},{once:true});r.addEventListener('input',u);u();})();
 (function(){document.querySelectorAll('.copy-email').forEach(function(b){b.addEventListener('click',function(){var e='hello@brendanharkness.com';function done(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy email';},2000);}
 if(navigator.clipboard){navigator.clipboard.writeText(e).then(done,function(){prompt('Copy this email:',e);});}else{prompt('Copy this email:',e);}});});})();
+
+(function(){
+var imgs={after:{src:'img/explorer.jpg',alt:"After: the Medicare Part D Rubric Explorer, showing a sample company's ratings, premiums, and quoted costs",label:'After: Explorer'},before:{src:'img/rubric.jpg',alt:'Before: the Part D rubric spreadsheet, with raw scores, a normalizing formula, and many tabs',label:'Before: Spreadsheet'}};
+var cur='after',mi=document.getElementById('mcmpImg'),btns=document.querySelectorAll('.mcmp-toggle button');
+if(!mi)return;
+new Image().src=imgs.before.src;
+btns.forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-view');if(v===cur)return;cur=v;
+btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+mi.style.opacity=0;setTimeout(function(){mi.src=imgs[v].src;mi.alt=imgs[v].alt;mi.style.opacity=1;},150);});});
+var lb=document.getElementById('lightbox'),li=document.getElementById('lbImg'),lt=document.getElementById('lbTitle'),lz=document.getElementById('lbZoom'),ls=document.getElementById('lbScroll'),opener=null;
+function setZoom(on){lb.classList.toggle('zoomed',on);lz.textContent=on?'Fit to screen':'Zoom in';}
+function open(){opener=document.activeElement;li.src=imgs[cur].src;li.alt=imgs[cur].alt;lt.textContent=imgs[cur].label;setZoom(false);lb.hidden=false;document.body.style.overflow='hidden';document.getElementById('lbClose').focus();history.pushState({lb:1},'');}
+function close(fromPop){if(lb.hidden)return;lb.hidden=true;document.body.style.overflow='';if(opener)opener.focus();if(!fromPop&&history.state&&history.state.lb)history.back();}
+document.querySelector('.mcmp-frame').addEventListener('click',open);
+document.getElementById('lbClose').addEventListener('click',function(){close(false);});
+lz.addEventListener('click',function(){setZoom(!lb.classList.contains('zoomed'));});
+li.addEventListener('dblclick',function(e){var z=!lb.classList.contains('zoomed');var r=li.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;setZoom(z);if(z){ls.scrollLeft=fx*li.offsetWidth-ls.clientWidth/2;ls.scrollTop=fy*li.offsetHeight-ls.clientHeight/2;}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close(false);});
+window.addEventListener('popstate',function(){close(true);});
+})();
 </script>
 </body>
 </html>
