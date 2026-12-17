@@ -222,6 +222,7 @@ a{color:#15161A}a:hover{color:#8C2F1B}
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <a href="mailto:hello@brendanharkness.com" style="padding: 14px 24px; font-size: 16px; font-weight: 600; text-decoration: none; background: #8C2F1B; color: #FFFFFF; border-radius: 999px">hello@brendanharkness.com</a>
+<button type="button" class="copy-email" style="padding: 13px 23px; font: inherit; font-size: 16px; font-weight: 600; background: transparent; color: #15161A; border: 1px solid #15161A; border-radius: 999px; cursor: pointer">Copy email</button>
 <a href="https://www.linkedin.com/in/brendan-harkness-b45279a1/" target="_blank" rel="noopener" style="padding: 13px 23px; font-size: 16px; font-weight: 600; text-decoration: none; border: 1px solid #15161A; border-radius: 999px">LinkedIn</a>
 </div>
 </div>
@@ -239,6 +240,8 @@ var lb=document.getElementById('lblBefore'),la=document.getElementById('lblAfter
 function u(){var p=+r.value,w=r.offsetWidth||1000;i.style.clipPath='inset(0 '+(100-p)+'% 0 0)';d.style.left=p+'%';lb.style.opacity=(p/100*w>lb.offsetLeft+lb.offsetWidth+12)?1:0;la.style.opacity=((1-p/100)*w>w-la.offsetLeft+12)?1:0;}
 window.addEventListener('resize',u);
 r.addEventListener('input',u);u();})();
+(function(){document.querySelectorAll('.copy-email').forEach(function(b){b.addEventListener('click',function(){var e='hello@brendanharkness.com';function done(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy email';},2000);}
+if(navigator.clipboard){navigator.clipboard.writeText(e).then(done,function(){prompt('Copy this email:',e);});}else{prompt('Copy this email:',e);}});});})();
 </script>
 </body>
 </html>
