@@ -96,8 +96,8 @@ a{color:#15161A}a:hover{color:#8C2F1B}
 <div style="position: relative; border-radius: 16px; overflow: hidden; border: 1px solid #D8D4CB; box-shadow: 0 12px 40px rgba(21,22,26,0.14); user-select: none; touch-action: pan-y">
 <img src="img/explorer.jpg" alt="After: the Medicare Part D Rubric Explorer, showing a sample company's ratings, premiums, and quoted costs" style="display: block; width: 100%; height: auto">
 <img src="img/rubric.jpg" alt="Before: the Part D rubric spreadsheet, with raw scores, a normalizing formula, and many tabs" id="rubric" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block; clip-path: inset(0 50% 0 0)">
-<span style="position: absolute; top: 18px; padding: 10px 18px; border-radius: 10px; font-size: 17px; font-weight: 700; line-height: 1.2; pointer-events: none; box-shadow: 0 4px 16px rgba(0,0,0,0.25); left: 18px; background: #15161A; color: #FFFFFF">Before<span class="long">: the rubric spreadsheet</span></span>
-<span style="position: absolute; top: 18px; padding: 10px 18px; border-radius: 10px; font-size: 17px; font-weight: 700; line-height: 1.2; pointer-events: none; box-shadow: 0 4px 16px rgba(0,0,0,0.25); right: 18px; background: #8C2F1B; color: #FFFFFF">After<span class="long">: the explorer I built</span></span>
+<span id="lblBefore" style="transition: opacity 0.2s; position: absolute; top: 18px; padding: 10px 18px; border-radius: 10px; font-size: 17px; font-weight: 700; line-height: 1.2; pointer-events: none; box-shadow: 0 4px 16px rgba(0,0,0,0.25); left: 18px; background: #15161A; color: #FFFFFF">Before<span class="long">: the rubric spreadsheet</span></span>
+<span id="lblAfter" style="transition: opacity 0.2s; position: absolute; top: 18px; padding: 10px 18px; border-radius: 10px; font-size: 17px; font-weight: 700; line-height: 1.2; pointer-events: none; box-shadow: 0 4px 16px rgba(0,0,0,0.25); right: 18px; background: #8C2F1B; color: #FFFFFF">After<span class="long">: the explorer I built</span></span>
 <div id="divider" style="position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; margin-left: -2px; background: #FFFFFF; box-shadow: 0 0 8px rgba(0,0,0,0.35); pointer-events: none"><span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 999px; background: #FFFFFF; color: #15161A; border: 3px solid #8C2F1B; box-shadow: 0 4px 18px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 700">⟷</span></div>
 <span style="position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); padding: 10px 20px; border-radius: 999px; background: rgba(21,22,26,0.85); color: #FFFFFF; font-size: 16px; font-weight: 600; pointer-events: none; white-space: nowrap; box-shadow: 0 4px 16px rgba(0,0,0,0.25)">← Drag to compare →</span>
 <input type="range" min="0" max="100" value="50" id="compare" aria-label="Drag to compare the rubric spreadsheet with the explorer" style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize">
@@ -235,7 +235,9 @@ a{color:#15161A}a:hover{color:#8C2F1B}
 </div>
 <script>
 (function(){var r=document.getElementById('compare'),i=document.getElementById('rubric'),d=document.getElementById('divider');
-function u(){var p=r.value;i.style.clipPath='inset(0 '+(100-p)+'% 0 0)';d.style.left=p+'%';}
+var lb=document.getElementById('lblBefore'),la=document.getElementById('lblAfter');
+function u(){var p=+r.value,w=r.offsetWidth||1000;i.style.clipPath='inset(0 '+(100-p)+'% 0 0)';d.style.left=p+'%';lb.style.opacity=(p/100*w>lb.offsetLeft+lb.offsetWidth+12)?1:0;la.style.opacity=((1-p/100)*w>w-la.offsetLeft+12)?1:0;}
+window.addEventListener('resize',u);
 r.addEventListener('input',u);u();})();
 </script>
 </body>
